@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///C:/Users/admin/Desktop/sanfu-project/index.html -->
+<html lang="zh-CN" style="--leg-height: 102.5px; --torso-width: 54px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三福 SANFU - 复古潮流数字穿搭空间</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="file:///C:/Users/admin/Desktop/sanfu-project/%E4%B8%89%E7%A6%8F%20SANFU%20-%20%E5%A4%8D%E5%8F%A4%E6%BD%AE%E6%B5%81%E6%95%B0%E5%AD%97%E7%A9%BF%E6%90%AD%E7%A9%BA%E9%97%B4(%E9%A6%96%E9%A1%B5)_files/css2" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #e8eef3; --bg-secondary: #d4dbe3; --bg-tertiary: #c0c8d0;
+      --window-bg: #f0f5f9; --xp-blue: #245edb; --xp-blue-light: #4a7ef0; --xp-blue-dark: #1a42a0;
+      --millennium-pink: #d4a5d4; --millennium-purple: #9b8fc4; --fluorescent-green: #b8f55c;
+      --cyber-cyan: #5ce1e6; --neon-orange: #ff8c42; --warm-peach: #ffd9c4;
+      --text-primary: #1a2330; --text-secondary: #4a5568; --text-muted: #7a8599; --text-inverse: #ffffff;
+      --glow-blue: rgba(92, 225, 230, 0.6); --glow-pink: rgba(212, 165, 212, 0.5);
+      --glow-green: rgba(184, 245, 92, 0.5);
+      --border-medium: #c0c8d0; --border-dark: #9aa3ad; --shadow-window: 0 4px 16px rgba(26, 35, 48, 0.12);
+      --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px;
+      --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-window: 6px;
+      --ease-retro: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Noto Sans SC', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: var(--space-lg); }
+    .phone-frame { width: 393px; height: 852px; background: #1a1a1a; border-radius: 55px; padding: 12px; box-shadow: 0 0 0 2px #333, 0 25px 50px rgba(0,0,0,0.5); position: relative; }
+    .phone-frame::before { content: ''; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 120px; height: 35px; background: #1a1a1a; border-radius: 0 0 20px 20px; z-index: 100; }
+    .screen { width: 100%; height: 100%; background: var(--bg-primary); border-radius: 45px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+    .status-bar { height: 54px; background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-light) 100%); display: flex; justify-content: space-between; align-items: center; padding: 0 var(--space-lg); color: var(--text-inverse); font-size: 14px; font-weight: 500; flex-shrink: 0; border-bottom: 2px solid rgba(255,255,255,0.2); }
+    .status-bar .time { font-family: 'Space Grotesk', monospace; font-weight: 600; }
+    .status-bar .icons { display: flex; gap: 6px; align-items: center; }
+    .status-icon { width: 18px; height: 18px; background: rgba(255,255,255,0.9); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--xp-blue); }
+    .main-content { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; }
+    .page { display: none; min-height: 100%; animation: page-slide-in 0.35s var(--ease-retro) forwards; }
+    .page.active { display: block; }
+    @keyframes page-slide-in { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+
+    /* 首页轮播 Banner */
+    .banner-section { position: relative; height: 180px; overflow: hidden; margin: var(--space-md) var(--space-md) 0; border-radius: var(--radius-xl); border: 2px solid var(--border-medium); box-shadow: var(--shadow-window); }
+    .banner-track { display: flex; height: 100%; transition: transform 0.5s var(--ease-retro); }
+    .banner-item { min-width: 100%; height: 100%; position: relative; display: flex; align-items: flex-end; padding: var(--space-lg); }
+    .banner-bg { position: absolute; inset: 0; background: linear-gradient(135deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); display: flex; align-items: center; justify-content: center; font-size: 100px; }
+    .banner-content { position: relative; z-index: 10; color: var(--text-inverse); max-width: 260px; }
+    .banner-tag { display: inline-block; padding: var(--space-xs) var(--space-sm); background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: var(--radius-full); font-size: 11px; font-weight: 600; margin-bottom: var(--space-sm); border: 1px solid rgba(255,255,255,0.3); }
+    .banner-title { font-size: 18px; font-weight: 700; margin-bottom: var(--space-xs); text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    .banner-subtitle { font-size: 12px; opacity: 0.9; margin-bottom: var(--space-md); }
+    .banner-btn { padding: var(--space-sm) var(--space-md); background: rgba(255,255,255,0.25); backdrop-filter: blur(20px); border: 2px solid rgba(255,255,255,0.4); border-radius: var(--radius-full); color: var(--text-inverse); font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: var(--space-xs); }
+    .banner-btn:hover { background: rgba(255,255,255,0.35); transform: scale(1.05); }
+    .banner-indicators { position: absolute; bottom: var(--space-sm); left: 50%; transform: translateX(-50%); display: flex; gap: var(--space-xs); z-index: 20; }
+    .banner-indicator { width: 6px; height: 6px; background: rgba(255,255,255,0.4); border-radius: var(--radius-full); cursor: pointer; transition: all 0.3s; }
+    .banner-indicator.active { background: var(--text-inverse); width: 20px; }
+
+    /* AI 快捷入口 */
+    .ai-quick-entry { padding: 0 var(--space-md) var(--space-lg); }
+    .ai-card { background: linear-gradient(135deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); border-radius: var(--radius-xl); padding: var(--space-lg); color: var(--text-inverse); position: relative; overflow: hidden; cursor: pointer; transition: all 0.3s var(--ease-retro); border: 2px solid var(--border-medium); box-shadow: var(--shadow-window); }
+    .ai-card::before { content: ''; position: absolute; top: -50%; right: -50%; width: 150px; height: 150px; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); animation: shimmer 3s var(--ease-retro) infinite; }
+    @keyframes shimmer { 0% { transform: translate(0, 0) rotate(0deg); } 100% { transform: translate(100px, 100px) rotate(360deg); } }
+    .ai-card:hover { transform: translateY(-4px); box-shadow: 0 0 20px var(--glow-blue); }
+    .ai-card-header { display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md); position: relative; z-index: 10; }
+    .ai-icon-wrapper { width: 48px; height: 48px; background: rgba(255,255,255,0.2); backdrop-filter: blur(20px); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 24px; animation: ai-pulse 2s var(--ease-retro) infinite; }
+    @keyframes ai-pulse { 0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.3); } 50% { box-shadow: 0 0 40px rgba(255,255,255,0.5); } }
+    .ai-card-title { font-size: 16px; font-weight: 700; margin-bottom: var(--space-xs); }
+    .ai-card-desc { font-size: 11px; opacity: 0.9; }
+    .ai-features { display: flex; gap: var(--space-sm); position: relative; z-index: 10; }
+    .ai-feature-tag { padding: var(--space-xs) var(--space-sm); background: rgba(255,255,255,0.15); border-radius: var(--radius-md); font-size: 10px; font-weight: 500; display: flex; align-items: center; gap: var(--space-xs); }
+
+    /* Section 标题 */
+    .section-header { padding: 0 var(--space-md); margin-bottom: var(--space-md); display: flex; justify-content: space-between; align-items: center; }
+    .section-title { font-size: 14px; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: var(--space-sm); }
+    .section-more { font-size: 11px; color: var(--xp-blue); font-weight: 500; cursor: pointer; }
+
+    /* 今日穿搭推荐 */
+    .today-picks { padding: 0 var(--space-md) var(--space-lg); }
+    .picks-scroll { display: flex; gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; }
+    .picks-scroll::-webkit-scrollbar { display: none; }
+    .pick-card { min-width: 150px; background: var(--window-bg); border-radius: var(--radius-xl); overflow: hidden; border: 2px solid var(--border-medium); box-shadow: var(--shadow-window); transition: all 0.3s var(--ease-retro); scroll-snap-align: start; cursor: pointer; }
+    .pick-card:hover { transform: translateY(-4px); box-shadow: 0 0 15px var(--glow-blue); }
+    .pick-image { height: 160px; background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%); display: flex; align-items: center; justify-content: center; font-size: 56px; position: relative; }
+    .pick-badge { position: absolute; top: var(--space-sm); left: var(--space-sm); padding: var(--space-xs) var(--space-sm); background: linear-gradient(135deg, var(--fluorescent-green) 0%, #9acd32 100%); color: var(--text-primary); border-radius: var(--radius-md); font-size: 9px; font-weight: 700; }
+    .pick-info { padding: var(--space-md); }
+    .pick-name { font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-xs); }
+    .pick-tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+    .pick-tag { font-size: 8px; padding: 2px var(--space-xs); background: var(--bg-secondary); border-radius: var(--radius-sm); color: var(--text-muted); }
+
+    /* 潮流风格分类 */
+    .style-categories { padding: 0 var(--space-md) var(--space-lg); }
+    .category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
+    .category-item { display: flex; flex-direction: column; align-items: center; gap: var(--space-xs); cursor: pointer; transition: all 0.3s var(--ease-retro); }
+    .category-item:hover { transform: translateY(-4px); }
+    .category-icon { width: 52px; height: 52px; background: linear-gradient(135deg, var(--window-bg) 0%, var(--bg-secondary) 100%); border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; font-size: 22px; border: 2px solid var(--border-medium); transition: all 0.3s; }
+    .category-item:hover .category-icon { border-color: var(--xp-blue-light); box-shadow: 0 0 12px var(--glow-blue); }
+    .category-name { font-size: 10px; font-weight: 500; color: var(--text-secondary); text-align: center; }
+
+    /* 搭案空间 */
+    .window-tabs { display: flex; background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); padding: var(--space-sm) var(--space-md) 0; gap: 2px; }
+    .window-tab { flex: 1; padding: var(--space-sm) var(--space-md); background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%); border: 2px solid var(--border-dark); border-bottom: none; border-radius: var(--radius-window) var(--radius-window) 0 0; font-size: 13px; font-weight: 500; color: var(--text-secondary); cursor: pointer; transition: all 0.2s var(--ease-retro); text-align: center; }
+    .window-tab.active { background: linear-gradient(180deg, var(--window-bg) 0%, var(--bg-primary) 100%); color: var(--xp-blue); font-weight: 600; z-index: 10; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: tab-fade-in 0.3s var(--ease-retro); }
+    @keyframes tab-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+    .filter-section { padding: var(--space-lg); background: var(--window-bg); margin: var(--space-md); border: 2px solid var(--border-medium); border-radius: var(--radius-window); box-shadow: var(--shadow-window); }
+    .filter-header { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: 2px dashed var(--border-medium); }
+    .folder-icon { width: 24px; height: 24px; background: linear-gradient(135deg, #f5d63d 0%, #e8b91e 100%); border-radius: 4px; position: relative; box-shadow: 2px 2px 0 var(--border-dark); }
+    .folder-icon::before { content: ''; position: absolute; top: -4px; left: 0; width: 12px; height: 6px; background: #f5d63d; border-radius: 2px 2px 0 0; }
+    .filter-title { font-size: 14px; font-weight: 600; color: var(--text-primary); flex: 1; }
+    .filter-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+    .filter-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .filter-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; }
+    .filter-options { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+    .filter-chip { padding: var(--space-xs) var(--space-sm); background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); font-size: 11px; color: var(--text-secondary); cursor: pointer; transition: all 0.15s var(--ease-retro); }
+    .filter-chip:hover { border-color: var(--xp-blue-light); color: var(--xp-blue); }
+    .filter-chip.selected { background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); color: var(--text-inverse); border-color: var(--xp-blue-dark); }
+
+    .mannequin-showcase { padding: var(--space-lg); background: linear-gradient(180deg, var(--window-bg) 0%, var(--bg-primary) 100%); margin: 0 var(--space-md) var(--space-md); border: 2px solid var(--border-medium); border-radius: var(--radius-window); box-shadow: var(--shadow-window); }
+    .showcase-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: 2px dashed var(--border-medium); }
+    .showcase-title { font-size: 15px; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: var(--space-sm); }
+    .showcase-title::before { content: '✨'; font-size: 18px; }
+    .showcase-status { font-size: 11px; color: var(--text-muted); background: var(--bg-secondary); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); border: 1px solid var(--border-medium); }
+    .mannequin-stage { display: flex; justify-content: center; align-items: flex-end; height: 340px; background: radial-gradient(ellipse at bottom, rgba(92, 225, 230, 0.1) 0%, transparent 60%), repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(0,0,0,0.02) 80px); border-radius: var(--radius-md); padding: var(--space-lg); position: relative; overflow: hidden; }
+    .stage-light { position: absolute; top: -50px; left: 50%; transform: translateX(-50%); width: 200px; height: 400px; background: radial-gradient(ellipse at top, rgba(255, 255, 255, 0.3) 0%, transparent 70%); pointer-events: none; }
+    .wooden-mannequin-figure { position: relative; width: 200px; height: 320px; transition: all 0.5s var(--ease-retro); }
+    .mannequin-base { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 12px; background: linear-gradient(180deg, #a08060 0%, #8b6f47 100%); border-radius: 6px; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+    .mannequin-pole { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); width: 10px; height: 120px; background: linear-gradient(90deg, #8b6f47 0%, #a08060 50%, #8b6f47 100%); border-radius: 5px; }
+    .mannequin-shoulder { position: absolute; bottom: 125px; left: 50%; transform: translateX(-50%); width: 140px; height: 10px; background: linear-gradient(180deg, #c9a961 0%, #a08060 100%); border-radius: 5px; }
+    .mannequin-head { position: absolute; bottom: 280px; left: 50%; transform: translateX(-50%); width: 30px; height: 30px; background: linear-gradient(135deg, #e8c88b 0%, #c9a961 100%); border-radius: 50%; box-shadow: inset -5px -5px 10px rgba(0,0,0,0.2); }
+    .clothing-container { position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); width: 120px; height: 180px; }
+    .clothing-top { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 70px; border-radius: 20px 20px 12px 12px; transition: all 0.4s var(--ease-retro); box-shadow: inset 0 -15px 30px rgba(0,0,0,0.15); cursor: pointer; }
+    .clothing-top:hover { filter: brightness(1.1); box-shadow: 0 0 15px var(--glow-pink); }
+    .clothing-bottom { position: absolute; top: 65px; left: 50%; transform: translateX(-50%); width: 90px; height: 85px; border-radius: 10px 10px 15px 15px; transition: all 0.4s var(--ease-retro); box-shadow: inset 0 -15px 30px rgba(0,0,0,0.2); cursor: pointer; }
+    .clothing-bottom:hover { filter: brightness(1.1); box-shadow: 0 0 15px var(--glow-pink); }
+    .clothing-shoes { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 28px; display: flex; justify-content: space-between; }
+    .shoe { width: 36px; height: 26px; border-radius: 8px 8px 5px 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.25); transition: all 0.3s var(--ease-retro); cursor: pointer; }
+    .shoe:hover { filter: brightness(1.1); box-shadow: 0 0 15px var(--glow-pink); }
+    .slide-hint { position: absolute; top: 50%; transform: translateY(-50%); font-size: 24px; color: rgba(255,255,255,0.6); cursor: pointer; z-index: 10; transition: all 0.2s; }
+    .slide-hint:hover { color: white; transform: translateY(-50%) scale(1.2); }
+    .slide-hint-left { left: 10px; }
+    .slide-hint-right { right: 10px; }
+    .outfit-info-card { margin-top: var(--space-md); padding: var(--space-md); background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-lg); }
+    .outfit-name { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-sm); }
+    .outfit-tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-md); }
+    .outfit-tag { font-size: 10px; padding: var(--space-xs) var(--space-sm); background: linear-gradient(180deg, var(--millennium-pink) 0%, #c495c4 100%); color: var(--text-inverse); border-radius: var(--radius-sm); font-weight: 500; }
+    .outfit-actions { display: flex; gap: var(--space-sm); }
+    .action-btn { flex: 1; padding: var(--space-sm); border: 2px solid var(--border-medium); border-radius: var(--radius-sm); font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s var(--ease-retro); display: flex; align-items: center; justify-content: center; gap: var(--space-xs); }
+    .action-btn-primary { background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); color: var(--text-inverse); border-color: var(--xp-blue-dark); }
+    .action-btn-primary:hover { box-shadow: 0 0 12px var(--glow-blue); transform: translateY(-1px); }
+    .action-btn-secondary { background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%); color: var(--text-secondary); }
+    .action-btn-secondary:hover { border-color: var(--xp-blue-light); color: var(--xp-blue); }
+    .generate-btn { width: 100%; padding: var(--space-md); background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); border: 3px outset var(--xp-blue-light); border-radius: var(--radius-md); color: white; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s var(--ease-retro); display: flex; align-items: center; justify-content: center; gap: var(--space-sm); margin-top: var(--space-md); }
+    .generate-btn:hover { box-shadow: 0 0 20px var(--glow-blue); transform: translateY(-2px); }
+
+    /* 搭案库 */
+    .wardrobe-container { padding: var(--space-md); background: linear-gradient(180deg, var(--window-bg) 0%, var(--bg-primary) 100%); min-height: 100%; }
+    .avatar-showcase { display: flex; gap: var(--space-lg); padding: var(--space-md); background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-window); margin-bottom: var(--space-md); }
+    .virtual-avatar { width: 180px; height: 320px; position: relative; flex-shrink: 0; }
+    .avatar-body { width: 100%; height: 100%; background: linear-gradient(180deg, var(--warm-peach) 0%, #e8b89c 100%); border-radius: var(--radius-xl); position: relative; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .avatar-head { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 70px; height: 80px; background: linear-gradient(180deg, var(--warm-peach) 0%, #e8b89c 100%); border-radius: 50%; box-shadow: inset 0 -5px 10px rgba(0,0,0,0.1); }
+    .avatar-torso { position: absolute; top: 100px; left: 50%; transform: translateX(-50%); width: var(--torso-width, 60px); height: 100px; background: linear-gradient(180deg, var(--warm-peach) 0%, #e8b89c 100%); border-radius: 20px 20px 15px 15px; transition: all 0.3s var(--ease-retro); }
+    .avatar-legs { position: absolute; top: 200px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+    .avatar-leg { width: 22px; height: var(--leg-height, 100px); background: linear-gradient(180deg, var(--warm-peach) 0%, #e8b89c 100%); border-radius: 10px 10px 15px 15px; transition: all 0.3s var(--ease-retro); }
+    .avatar-clothing { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+    .avatar-top { position: absolute; top: 100px; left: 50%; transform: translateX(-50%); width: 70px; height: 80px; border-radius: 20px 20px 15px 15px; transition: all 0.3s var(--ease-retro); }
+    .avatar-bottom { position: absolute; top: 180px; left: 50%; transform: translateX(-50%); width: 65px; height: 90px; border-radius: 10px 10px 15px 15px; transition: all 0.3s var(--ease-retro); }
+    .avatar-shoes { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); width: 70px; height: 25px; display: flex; justify-content: space-between; }
+    .avatar-shoe { width: 30px; height: 22px; border-radius: 8px 8px 5px 5px; transition: all 0.3s var(--ease-retro); }
+    .wardrobe-options { flex: 1; display: flex; flex-direction: column; gap: var(--space-sm); }
+    .option-category { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--bg-primary); border: 2px solid var(--border-medium); border-radius: var(--radius-md); cursor: pointer; transition: all 0.15s var(--ease-retro); }
+    .option-category:hover { background: linear-gradient(90deg, rgba(92, 225, 230, 0.1) 0%, transparent 100%); border-color: var(--xp-blue-light); }
+    .option-category.active { background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); border-color: var(--xp-blue-dark); color: var(--text-inverse); }
+    .option-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 2px 2px 0 var(--border-dark); }
+    .option-category.active .option-icon { background: rgba(255,255,255,0.2); }
+    .option-name { flex: 1; font-size: 13px; font-weight: 500; }
+    .option-count { font-size: 11px; color: var(--text-muted); background: var(--bg-secondary); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); }
+    .option-category.active .option-count { background: rgba(255,255,255,0.2); color: var(--text-inverse); }
+    .clothing-panel { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-window); padding: var(--space-md); }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: 2px dashed var(--border-medium); }
+    .panel-title { font-size: 14px; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: var(--space-xs); }
+    .panel-filters { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+    .filter-tag { padding: var(--space-xs) var(--space-sm); background: var(--bg-primary); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); font-size: 11px; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; }
+    .filter-tag:hover, .filter-tag.active { border-color: var(--xp-blue-light); color: var(--xp-blue); background: rgba(36, 94, 219, 0.1); }
+    .clothing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); max-height: 280px; overflow-y: auto; }
+    .clothing-card { background: var(--bg-primary); border: 2px solid var(--border-medium); border-radius: var(--radius-md); padding: var(--space-sm); cursor: pointer; transition: all 0.2s var(--ease-retro); text-align: center; }
+    .clothing-card:hover { border-color: var(--xp-blue-light); box-shadow: 0 0 12px var(--glow-blue); transform: translateY(-2px); }
+    .clothing-card.selected { border-color: var(--xp-blue); background: rgba(36, 94, 219, 0.1); }
+    .clothing-preview { width: 100%; aspect-ratio: 1; background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: var(--space-xs); }
+    .clothing-name { font-size: 10px; color: var(--text-primary); font-weight: 500; }
+
+    /* 底部导航栏 */
+    .taskbar { height: 83px; background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); display: flex; justify-content: space-around; align-items: center; border-top: 2px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+    .taskbar-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: var(--space-xs) var(--space-sm); cursor: pointer; transition: all 0.2s var(--ease-retro); color: rgba(255,255,255,0.7); }
+    .taskbar-item.active { color: var(--text-inverse); }
+    .taskbar-item:hover { color: var(--text-inverse); transform: translateY(-2px); }
+    .taskbar-icon { font-size: 24px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+    .taskbar-label { font-size: 10px; font-weight: 500; }
+
+    /* 我的福盒 */
+    .profile-header { background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); padding: var(--space-lg); padding-top: 60px; text-align: center; color: var(--text-inverse); }
+    .profile-avatar { width: 80px; height: 80px; margin: 0 auto var(--space-md); background: linear-gradient(135deg, var(--millennium-pink) 0%, var(--millennium-purple) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); cursor: pointer; transition: all 0.2s; }
+    .profile-avatar:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--glow-pink); }
+    .profile-name { font-size: 18px; font-weight: 600; margin-bottom: var(--space-xs); }
+    .profile-mood { font-size: 12px; opacity: 0.9; margin-bottom: var(--space-md); }
+    .profile-stats { display: flex; justify-content: center; gap: var(--space-xl); }
+    .stat-item { text-align: center; cursor: pointer; }
+    .stat-value { font-size: 20px; font-weight: 700; font-family: 'Space Grotesk', monospace; }
+    .stat-label { font-size: 11px; opacity: 0.8; }
+    .profile-content { padding: var(--space-md); }
+    .profile-section { font-size: 13px; font-weight: 600; color: var(--text-muted); margin: var(--space-lg) 0 var(--space-md); display: flex; align-items: center; gap: var(--space-xs); text-transform: uppercase; letter-spacing: 0.5px; }
+    .menu-section { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-window); overflow: hidden; }
+    .menu-item { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md); border-bottom: 1px dashed var(--border-medium); cursor: pointer; transition: all 0.15s var(--ease-retro); }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item:hover { background: linear-gradient(90deg, rgba(92, 225, 230, 0.1) 0%, transparent 100%); }
+    .menu-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 2px 2px 0 var(--border-dark); }
+    .menu-text { flex: 1; font-size: 13px; font-weight: 500; color: var(--text-primary); }
+    .menu-badge { font-size: 10px; padding: var(--space-xs) var(--space-sm); background: linear-gradient(180deg, var(--fluorescent-green) 0%, #9acd32 100%); color: var(--text-primary); border-radius: var(--radius-sm); font-weight: 600; }
+    .menu-arrow { font-size: 18px; color: var(--text-muted); }
+
+    /* 子页面 */
+    .sub-page { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-primary); z-index: 200; display: none; flex-direction: column; }
+    .sub-page.active { display: flex; animation: slide-in-right 0.3s var(--ease-retro); }
+    @keyframes slide-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    .sub-page-content { flex: 1; overflow-y: auto; padding: var(--space-md); padding-top: 100px; }
+    .back-btn { position: absolute; top: var(--space-md); left: var(--space-md); width: 36px; height: 36px; background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); border: 2px outset var(--xp-blue-light); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; cursor: pointer; z-index: 50; transition: all 0.15s var(--ease-retro); }
+    .back-btn:hover { box-shadow: 0 0 10px var(--glow-blue); transform: scale(1.05); }
+    .page-header { background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); padding: var(--space-lg) var(--space-md); padding-top: 70px; border-bottom: 2px solid rgba(255,255,255,0.2); }
+    .page-title { font-size: 18px; font-weight: 600; color: var(--text-inverse); display: flex; align-items: center; gap: var(--space-sm); }
+
+    /* 二级页面样式 */
+    .profile-card { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-window); padding: var(--space-lg); margin-bottom: var(--space-md); }
+    .profile-edit-avatar { display: flex; align-items: center; gap: var(--space-md); padding-bottom: var(--space-md); border-bottom: 2px dashed var(--border-medium); margin-bottom: var(--space-md); }
+    .edit-avatar-large { width: 80px; height: 80px; background: linear-gradient(135deg, var(--millennium-pink) 0%, var(--millennium-purple) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); cursor: pointer; transition: all 0.2s; }
+    .edit-avatar-large:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--glow-pink); }
+    .edit-avatar-info { flex: 1; }
+    .edit-avatar-name { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+    .edit-avatar-edit { font-size: 12px; color: var(--xp-blue); cursor: pointer; }
+    .form-group { margin-bottom: var(--space-md); }
+    .form-label { display: block; font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: var(--space-xs); }
+    .form-input { width: 100%; padding: var(--space-sm) var(--space-md); border: 2px inset var(--border-medium); border-radius: var(--radius-md); font-size: 13px; background: var(--bg-primary); font-family: inherit; transition: all 0.2s; }
+    .form-input:focus { outline: none; border-color: var(--xp-blue-light); box-shadow: 0 0 8px var(--glow-blue); }
+    .tag-group { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+    .tag-chip { padding: var(--space-xs) var(--space-sm); background: var(--bg-primary); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); font-size: 11px; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; }
+    .tag-chip.selected { background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); color: var(--text-inverse); border-color: var(--xp-blue-dark); }
+    .badge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-sm); }
+    .badge-item { aspect-ratio: 1; background: var(--bg-primary); border: 2px solid var(--border-medium); border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
+    .badge-item:hover { border-color: var(--xp-blue-light); box-shadow: 0 0 12px var(--glow-blue); }
+    .badge-item.earned { background: linear-gradient(135deg, var(--millennium-pink) 0%, var(--millennium-purple) 100%); border-color: var(--millennium-pink); }
+    .badge-icon { font-size: 24px; margin-bottom: var(--space-xs); }
+    .badge-name { font-size: 9px; color: var(--text-muted); text-align: center; }
+    .level-card { background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); border-radius: var(--radius-lg); padding: var(--space-md); color: var(--text-inverse); margin-bottom: var(--space-md); }
+    .level-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); }
+    .level-name { font-size: 14px; font-weight: 600; }
+    .level-value { font-size: 16px; font-weight: 700; font-family: 'Space Grotesk', monospace; }
+    .level-bar { height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
+    .level-progress { height: 100%; width: 65%; background: linear-gradient(90deg, var(--fluorescent-green) 0%, var(--cyber-cyan) 100%); border-radius: 4px; }
+    .level-info { font-size: 11px; opacity: 0.9; margin-top: var(--space-xs); }
+    .member-vip-card { background: linear-gradient(135deg, var(--xp-blue) 0%, var(--millennium-purple) 100%); border-radius: var(--radius-xl); padding: var(--space-lg); color: var(--text-inverse); margin-bottom: var(--space-md); box-shadow: 0 8px 24px rgba(36, 94, 219, 0.3); }
+    .member-vip-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md); }
+    .member-vip-level { font-size: 20px; font-weight: 700; }
+    .member-vip-badge { padding: var(--space-xs) var(--space-md); background: rgba(255,255,255,0.2); border-radius: var(--radius-lg); font-size: 12px; font-weight: 600; }
+    .member-vip-points { text-align: center; margin-bottom: var(--space-md); }
+    .points-number { font-size: 32px; font-weight: 700; font-family: 'Space Grotesk', monospace; }
+    .points-label { font-size: 12px; opacity: 0.9; }
+    .member-vip-progress { background: rgba(255,255,255,0.2); border-radius: var(--radius-md); padding: var(--space-sm); margin-top: var(--space-md); }
+    .progress-bar { height: 10px; background: rgba(255,255,255,0.3); border-radius: 5px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 70%; background: linear-gradient(90deg, var(--fluorescent-green) 0%, var(--cyber-cyan) 100%); border-radius: 5px; }
+    .progress-text { font-size: 11px; margin-top: var(--space-xs); opacity: 0.9; }
+    .daily-checkin { background: linear-gradient(180deg, var(--fluorescent-green) 0%, #9acd32 100%); border-radius: var(--radius-lg); padding: var(--space-md); display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md); }
+    .checkin-info { color: var(--text-primary); }
+    .checkin-title { font-size: 14px; font-weight: 600; }
+    .checkin-desc { font-size: 11px; opacity: 0.9; }
+    .checkin-btn { padding: var(--space-sm) var(--space-lg); background: var(--text-inverse); color: var(--text-primary); border: none; border-radius: var(--radius-md); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    .checkin-btn:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .benefits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); }
+    .benefit-card { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-md); padding: var(--space-md); text-align: center; }
+    .benefit-icon { font-size: 28px; margin-bottom: var(--space-xs); }
+    .benefit-name { font-size: 11px; font-weight: 500; color: var(--text-primary); }
+    .avatar-stage { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-window); padding: var(--space-lg); margin-bottom: var(--space-md); text-align: center; }
+    .avatar-display { width: 200px; height: 280px; margin: 0 auto var(--space-md); background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%); border-radius: var(--radius-xl); position: relative; overflow: hidden; }
+    .avatar-figure { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); width: 100px; height: 220px; }
+    .avatar-figure-head { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 50px; height: 60px; background: linear-gradient(180deg, var(--warm-peach) 0%, #e8b89c 100%); border-radius: 50%; }
+    .avatar-figure-body { position: absolute; top: 65px; left: 50%; transform: translateX(-50%); width: 70px; height: 80px; background: linear-gradient(180deg, var(--warm-peach) 0%, #e8b89c 100%); border-radius: 20px 20px 15px 15px; }
+    .avatar-figure-legs { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+    .avatar-figure-leg { width: 20px; height: 70px; background: linear-gradient(180deg, var(--warm-peach) 0%, #e8b89c 100%); border-radius: 8px 8px 10px 10px; }
+    .avatar-clothes-top { position: absolute; top: 65px; left: 50%; transform: translateX(-50%); width: 75px; height: 70px; background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%); border-radius: 20px 20px 15px 15px; }
+    .avatar-clothes-bottom { position: absolute; top: 130px; left: 50%; transform: translateX(-50%); width: 70px; height: 60px; background: linear-gradient(135deg, #5c6bc0 0%, #3949ab 100%); border-radius: 10px 10px 15px 15px; }
+    .avatar-clothes-shoes { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+    .avatar-shoe { width: 28px; height: 20px; background: linear-gradient(135deg, #ff8a65 0%, #ff5722 100%); border-radius: 6px 6px 4px 4px; }
+    .avatar-actions { display: flex; gap: var(--space-sm); justify-content: center; }
+    .avatar-action-btn { padding: var(--space-sm) var(--space-md); background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); border: 2px outset var(--xp-blue-light); border-radius: var(--radius-md); color: white; font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: var(--space-xs); }
+    .avatar-action-btn:hover { box-shadow: 0 0 10px var(--glow-blue); transform: translateY(-1px); }
+    .wardrobe-tabs { display: flex; gap: var(--space-xs); overflow-x: auto; padding-bottom: var(--space-sm); margin-bottom: var(--space-md); }
+    .wardrobe-tab { flex-shrink: 0; padding: var(--space-xs) var(--space-md); background: var(--bg-primary); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); font-size: 11px; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; }
+    .wardrobe-tab.active { background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); color: var(--text-inverse); border-color: var(--xp-blue-dark); }
+    .wardrobe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); }
+    .wardrobe-card { background: var(--bg-primary); border: 2px solid var(--border-medium); border-radius: var(--radius-md); padding: var(--space-sm); cursor: pointer; transition: all 0.2s; text-align: center; }
+    .wardrobe-card:hover { border-color: var(--xp-blue-light); box-shadow: 0 0 12px var(--glow-blue); }
+    .wardrobe-card.selected { border-color: var(--xp-blue); background: rgba(36, 94, 219, 0.1); }
+    .wardrobe-preview { width: 100%; aspect-ratio: 1; background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: var(--space-xs); }
+    .wardrobe-name { font-size: 9px; color: var(--text-primary); font-weight: 500; }
+    .creator-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); margin-bottom: var(--space-md); }
+    .creator-stat-card { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-md); padding: var(--space-md); text-align: center; }
+    .creator-stat-value { font-size: 20px; font-weight: 700; font-family: 'Space Grotesk', monospace; color: var(--xp-blue); }
+    .creator-stat-label { font-size: 10px; color: var(--text-muted); margin-top: var(--space-xs); }
+    .post-tabs { display: flex; gap: var(--space-xs); margin-bottom: var(--space-md); background: var(--window-bg); padding: var(--space-sm); border: 2px solid var(--border-medium); border-radius: var(--radius-window); }
+    .post-tab { flex: 1; padding: var(--space-sm); text-align: center; background: var(--bg-primary); border-radius: var(--radius-sm); font-size: 12px; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; }
+    .post-tab.active { background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); color: var(--text-inverse); }
+    .post-list-item { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-sm); cursor: pointer; transition: all 0.15s; }
+    .post-list-item:hover { border-color: var(--xp-blue-light); box-shadow: 0 0 12px var(--glow-blue); }
+    .post-list-header { display: flex; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+    .post-list-thumb { width: 80px; height: 80px; background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
+    .post-list-info { flex: 1; }
+    .post-list-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-xs); }
+    .post-list-meta { font-size: 10px; color: var(--text-muted); }
+    .post-list-stats { display: flex; gap: var(--space-md); margin-top: var(--space-sm); }
+    .post-stat { font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: var(--space-xs); }
+    .collection-mood-tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-md); }
+    .mood-tag { padding: var(--space-xs) var(--space-sm); background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); font-size: 10px; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; }
+    .mood-tag:hover { border-color: var(--xp-blue-light); color: var(--xp-blue); }
+    .collection-tabs { display: flex; gap: var(--space-xs); overflow-x: auto; margin-bottom: var(--space-md); padding-bottom: var(--space-sm); }
+    .collection-tab { flex-shrink: 0; padding: var(--space-xs) var(--space-md); background: var(--bg-primary); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); font-size: 11px; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; }
+    .collection-tab.active { background: linear-gradient(180deg, var(--millennium-pink) 0%, var(--millennium-purple) 100%); color: var(--text-inverse); border-color: var(--millennium-pink); }
+    .collection-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); }
+    .collection-card { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-md); overflow: hidden; transition: all 0.2s; cursor: pointer; }
+    .collection-card:hover { border-color: var(--xp-blue-light); box-shadow: 0 0 12px var(--glow-blue); }
+    .collection-image { height: 120px; background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%); display: flex; align-items: center; justify-content: center; font-size: 40px; }
+    .collection-info { padding: var(--space-sm); }
+    .collection-name { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+    .collection-date { font-size: 9px; color: var(--text-muted); margin-top: var(--space-xs); }
+    .footprints-header { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-window); padding: var(--space-md); margin-bottom: var(--space-md); }
+    .footprints-stats { display: flex; justify-content: space-around; }
+    .footprints-stat { text-align: center; }
+    .footprints-stat-value { font-size: 18px; font-weight: 700; color: var(--xp-blue); }
+    .footprints-stat-label { font-size: 10px; color: var(--text-muted); }
+    .timeline { position: relative; padding-left: var(--space-lg); }
+    .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--xp-blue) 0%, var(--millennium-pink) 100%); }
+    .timeline-item { position: relative; padding-left: var(--space-md); margin-bottom: var(--space-lg); }
+    .timeline-dot { position: absolute; left: calc(-1 * var(--space-lg) + 4px); top: 0; width: 10px; height: 10px; background: var(--xp-blue); border-radius: 50%; box-shadow: 0 0 0 3px var(--bg-primary); }
+    .timeline-date { font-size: 11px; color: var(--text-muted); margin-bottom: var(--space-xs); }
+    .timeline-content { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-md); padding: var(--space-md); }
+    .timeline-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-xs); }
+    .timeline-desc { font-size: 11px; color: var(--text-secondary); }
+    .settings-section { margin-bottom: var(--space-lg); }
+    .settings-title { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: var(--space-md); text-transform: uppercase; }
+    .toggle-item { display: flex; justify-content: space-between; align-items: center; padding: var(--space-md); background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-md); margin-bottom: var(--space-sm); }
+    .toggle-info { flex: 1; }
+    .toggle-label { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+    .toggle-desc { font-size: 10px; color: var(--text-muted); margin-top: var(--space-xs); }
+    .toggle-switch { width: 44px; height: 24px; background: var(--bg-tertiary); border-radius: 12px; position: relative; cursor: pointer; transition: all 0.2s; }
+    .toggle-switch.on { background: var(--xp-blue); }
+    .toggle-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: white; border-radius: 50%; transition: all 0.2s; }
+    .toggle-switch.on::after { left: 23px; }
+    .chat-container { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-window); overflow: hidden; }
+    .chat-messages { padding: var(--space-md); height: 300px; overflow-y: auto; }
+    .chat-message { display: flex; gap: var(--space-sm); margin-bottom: var(--space-md); }
+    .chat-message.ai { flex-direction: row; }
+    .chat-message.user { flex-direction: row-reverse; }
+    .chat-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .chat-message.user .chat-avatar { background: linear-gradient(135deg, var(--millennium-pink) 0%, var(--millennium-purple) 100%); }
+    .chat-bubble { max-width: 70%; padding: var(--space-sm) var(--space-md); background: var(--bg-primary); border: 2px solid var(--border-medium); border-radius: var(--radius-lg); font-size: 12px; color: var(--text-primary); }
+    .chat-message.user .chat-bubble { background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); color: var(--text-inverse); border-color: var(--xp-blue-dark); }
+    .chat-input-area { display: flex; gap: var(--space-sm); padding: var(--space-md); border-top: 2px solid var(--border-medium); }
+    .chat-input { flex: 1; padding: var(--space-sm) var(--space-md); border: 2px inset var(--border-medium); border-radius: var(--radius-lg); font-size: 13px; background: var(--bg-primary); }
+    .chat-send { padding: var(--space-sm) var(--space-md); background: linear-gradient(180deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); border: 2px outset var(--xp-blue-light); border-radius: var(--radius-md); color: white; font-size: 12px; font-weight: 500; cursor: pointer; }
+    .help-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); margin-top: var(--space-md); }
+    .help-card { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-md); padding: var(--space-md); text-align: center; cursor: pointer; transition: all 0.15s; }
+    .help-card:hover { border-color: var(--xp-blue-light); box-shadow: 0 0 12px var(--glow-blue); }
+    .help-icon { font-size: 28px; margin-bottom: var(--space-xs); }
+    .help-name { font-size: 11px; font-weight: 500; color: var(--text-primary); }
+    .creator-overview { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-window); padding: var(--space-md); margin-bottom: var(--space-md); }
+    .creator-header { display: flex; align-items: center; gap: var(--space-md); padding-bottom: var(--space-md); border-bottom: 2px dashed var(--border-medium); margin-bottom: var(--space-md); }
+    .creator-avatar { width: 60px; height: 60px; background: linear-gradient(135deg, var(--xp-blue) 0%, var(--xp-blue-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+    .creator-info { flex: 1; }
+    .creator-name { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+    .creator-level { font-size: 11px; color: var(--text-muted); }
+    .data-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); margin-bottom: var(--space-md); }
+    .data-card { background: var(--bg-primary); border: 2px solid var(--border-medium); border-radius: var(--radius-md); padding: var(--space-md); text-align: center; }
+    .data-value { font-size: 24px; font-weight: 700; color: var(--xp-blue); font-family: 'Space Grotesk', monospace; }
+    .data-label { font-size: 10px; color: var(--text-muted); margin-top: var(--space-xs); }
+    .trend-chart { background: var(--bg-primary); border: 2px solid var(--border-medium); border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-md); }
+    .chart-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-md); }
+    .chart-placeholder { height: 120px; background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 32px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); }
+    .tool-card { background: var(--window-bg); border: 2px solid var(--border-medium); border-radius: var(--radius-md); padding: var(--space-md); cursor: pointer; transition: all 0.15s; }
+    .tool-card:hover { border-color: var(--xp-blue-light); box-shadow: 0 0 12px var(--glow-blue); }
+    .tool-icon { font-size: 24px; margin-bottom: var(--space-xs); }
+    .tool-name { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+    .tool-desc { font-size: 10px; color: var(--text-muted); margin-top: var(--space-xs); }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="screen">
+      <!-- 状态栏 -->
+      <div class="status-bar">
+        <span class="time" id="currentTime">18:34</span>
+        <div class="icons">
+          <div class="status-icon">📶</div>
+          <div class="status-icon">📡</div>
+          <div class="status-icon">🔋</div>
+        </div>
+      </div>
+
+      <!-- 主内容区 -->
+      <div class="main-content">
+        
+        <!-- ========== 页面一：首页 ========== -->
+        <div class="page active" id="page-home">
+          <!-- 轮播 Banner -->
+          <div class="banner-section">
+            <div class="banner-track" id="bannerTrack" style="transform: translateX(-100%);">
+              <div class="banner-item">
+                <div class="banner-bg">🤖</div>
+                <div class="banner-content">
+                  <span class="banner-tag">AI 穿搭</span>
+                  <div class="banner-title">AI 帮你搭出今日最佳</div>
+                  <div class="banner-subtitle">智能匹配场景·天气·心情</div>
+                  <button class="banner-btn" onclick="switchPage(&#39;page-workspace&#39;); switchTab(&#39;tab-filter&#39;)">立即体验 ›</button>
+                </div>
+              </div>
+              <div class="banner-item">
+                <div class="banner-bg" style="background: linear-gradient(135deg, #d4a5d4 0%, #9b8fc4 100%);">🔥</div>
+                <div class="banner-content">
+                  <span class="banner-tag">本周趋势</span>
+                  <div class="banner-title">Y2K 千禧风回归</div>
+                  <div class="banner-subtitle">解锁复古潮流新穿搭</div>
+                  <button class="banner-btn">查看趋势 ›</button>
+                </div>
+              </div>
+              <div class="banner-item">
+                <div class="banner-bg" style="background: linear-gradient(135deg, #b8f55c 0%, #5ce1e6 100%);">🎉</div>
+                <div class="banner-content">
+                  <span class="banner-tag">新品上市</span>
+                  <div class="banner-title">春季限定系列</div>
+                  <div class="banner-subtitle">首发折扣 88 折起</div>
+                  <button class="banner-btn">抢先购 ›</button>
+                </div>
+              </div>
+            </div>
+            <div class="banner-indicators">
+              <div class="banner-indicator" onclick="goToBanner(0)"></div>
+              <div class="banner-indicator active" onclick="goToBanner(1)"></div>
+              <div class="banner-indicator" onclick="goToBanner(2)"></div>
+            </div>
+          </div>
+
+          <!-- AI 搭案快捷入口 -->
+          <div class="ai-quick-entry">
+            <div class="ai-card" onclick="switchPage(&#39;page-workspace&#39;); switchTab(&#39;tab-filter&#39;)">
+              <div class="ai-card-header">
+                <div class="ai-icon-wrapper">✨</div>
+                <div>
+                  <div class="ai-card-title">AI 搭案空间</div>
+                  <div class="ai-card-desc">30 秒生成你的专属穿搭方案</div>
+                </div>
+              </div>
+              <div class="ai-features">
+                <div class="ai-feature-tag">🎯 场景匹配</div>
+                <div class="ai-feature-tag">🌤️ 天气联动</div>
+                <div class="ai-feature-tag">💕 心情穿搭</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 今日穿搭推荐 -->
+          <div class="section-header">
+            <div class="section-title">✨ 今日穿搭推荐</div>
+            <div class="section-more" onclick="switchPage(&#39;page-workspace&#39;); switchTab(&#39;tab-filter&#39;)">查看全部 ›</div>
+          </div>
+          <div class="today-picks">
+            <div class="picks-scroll">
+              <div class="pick-card">
+                <div class="pick-image"><span class="pick-badge">热门</span>👗</div>
+                <div class="pick-info">
+                  <div class="pick-name">Clean Fit 通勤</div>
+                  <div class="pick-tags"><span class="pick-tag">#通勤</span><span class="pick-tag">#简约</span></div>
+                </div>
+              </div>
+              <div class="pick-card">
+                <div class="pick-image" style="background: linear-gradient(135deg, #d4a5d4 0%, #9b8fc4 100%);"><span class="pick-badge">新品</span>🎀</div>
+                <div class="pick-info">
+                  <div class="pick-name">Y2K 辣妹风</div>
+                  <div class="pick-tags"><span class="pick-tag">#约会</span><span class="pick-tag">#复古</span></div>
+                </div>
+              </div>
+              <div class="pick-card">
+                <div class="pick-image" style="background: linear-gradient(135deg, #b8f55c 0%, #5ce1e6 100%);">🌿</div>
+                <div class="pick-info">
+                  <div class="pick-name">森系文艺</div>
+                  <div class="pick-tags"><span class="pick-tag">#休闲</span><span class="pick-tag">#舒适</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 潮流风格分类 -->
+          <div class="section-header">
+            <div class="section-title">🎨 潮流风格</div>
+            <div class="section-more">更多 ›</div>
+          </div>
+          <div class="style-categories">
+            <div class="category-grid">
+              <div class="category-item"><div class="category-icon">🌟</div><div class="category-name">Y2K</div></div>
+              <div class="category-item"><div class="category-icon">🎯</div><div class="category-name">Clean Fit</div></div>
+              <div class="category-item"><div class="category-icon">🌸</div><div class="category-name">甜美</div></div>
+              <div class="category-item"><div class="category-icon">🕶️</div><div class="category-name">街头</div></div>
+              <div class="category-item"><div class="category-icon">🎨</div><div class="category-name">复古</div></div>
+              <div class="category-item"><div class="category-icon">🌿</div><div class="category-name">森系</div></div>
+              <div class="category-item"><div class="category-icon">💼</div><div class="category-name">通勤</div></div>
+              <div class="category-item"><div class="category-icon">🎪</div><div class="category-name">派对</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 页面二：搭案空间 ========== -->
+        <div class="page" id="page-workspace">
+          <div class="window-tabs">
+            <div class="window-tab active" onclick="switchTab(&#39;tab-filter&#39;)">筛选搭</div>
+            <div class="window-tab" onclick="switchTab(&#39;tab-wardrobe&#39;)">搭案库</div>
+          </div>
+          <div id="tab-filter" class="tab-content active">
+            <div class="filter-section">
+              <div class="filter-header"><div class="folder-icon"></div><span class="filter-title">穿搭筛选条件</span></div>
+              <div class="filter-grid">
+                <div class="filter-group"><span class="filter-label">场景</span><div class="filter-options"><span class="filter-chip" onclick="toggleFilter(this)">通勤</span><span class="filter-chip selected" onclick="toggleFilter(this)">约会</span><span class="filter-chip" onclick="toggleFilter(this)">citywalk</span></div></div>
+                <div class="filter-group"><span class="filter-label">风格</span><div class="filter-options"><span class="filter-chip" onclick="toggleFilter(this)">Y2K</span><span class="filter-chip selected" onclick="toggleFilter(this)">千禧辣妹</span><span class="filter-chip" onclick="toggleFilter(this)">clean fit</span></div></div>
+                <div class="filter-group"><span class="filter-label">天气</span><div class="filter-options"><span class="filter-chip selected" onclick="toggleFilter(this)">☀️</span><span class="filter-chip" onclick="toggleFilter(this)">☁️</span><span class="filter-chip" onclick="toggleFilter(this)">🌧️</span></div></div>
+                <div class="filter-group"><span class="filter-label">温度</span><div class="filter-options"><span class="filter-chip" onclick="toggleFilter(this)">15℃</span><span class="filter-chip selected" onclick="toggleFilter(this)">20℃</span><span class="filter-chip" onclick="toggleFilter(this)">25℃</span></div></div>
+                <div class="filter-group"><span class="filter-label">心情</span><div class="filter-options"><span class="filter-chip selected" onclick="toggleFilter(this)">✨</span><span class="filter-chip" onclick="toggleFilter(this)">😌</span><span class="filter-chip" onclick="toggleFilter(this)">🕶️</span></div></div>
+                <div class="filter-group"><span class="filter-label">宠物搭</span><div class="filter-options"><span class="filter-chip" onclick="toggleFilter(this)">🐱</span><span class="filter-chip selected" onclick="toggleFilter(this)">🐶</span><span class="filter-chip" onclick="toggleFilter(this)">🐹</span></div></div>
+              </div>
+            </div>
+            <div class="mannequin-showcase">
+              <div class="showcase-header"><span class="showcase-title">AI 穿搭展示</span><span class="showcase-status">🎨 已生成 24 套方案</span></div>
+              <div class="mannequin-stage">
+                <div class="stage-light"></div>
+                <div class="slide-hint slide-hint-left" onclick="slideOutfit(-1)">◀</div>
+                <div class="wooden-mannequin-figure">
+                  <div class="mannequin-base"></div><div class="mannequin-pole"></div><div class="mannequin-shoulder"></div><div class="mannequin-head"></div>
+                  <div class="clothing-container">
+                    <div class="clothing-top" id="mannequinTop" style="background: linear-gradient(135deg, #5ce1e6 0%, #245edb 100%);"></div>
+                    <div class="clothing-bottom" id="mannequinBottom" style="background: linear-gradient(135deg, #8b6f47 0%, #6b5437 100%);"></div>
+                    <div class="clothing-shoes"><div class="shoe" id="mannequinShoeLeft" style="background: linear-gradient(135deg, #245edb 0%, #1a42a0 100%);"></div><div class="shoe" id="mannequinShoeRight" style="background: linear-gradient(135deg, #245edb 0%, #1a42a0 100%);"></div></div>
+                  </div>
+                </div>
+                <div class="slide-hint slide-hint-right" onclick="slideOutfit(1)">▶</div>
+              </div>
+              <div class="outfit-info-card">
+                <div class="outfit-name" id="outfitName">Clean Fit 通勤</div>
+                <div class="outfit-tags" id="outfitTags"><span class="outfit-tag">#CleanFit</span><span class="outfit-tag">#通勤</span><span class="outfit-tag">#简约</span><span class="outfit-tag">#气质</span></div>
+                <div class="outfit-actions"><button class="action-btn action-btn-secondary">👁️ 详情</button><button class="action-btn action-btn-secondary">💾 收藏</button><button class="action-btn action-btn-primary" onclick="generateOutfit()">✨ 换一套</button></div>
+              </div>
+              <button class="generate-btn" onclick="generateOutfit()"><span>🎨</span> 根据筛选条件生成穿搭</button>
+            </div>
+          </div>
+          <div id="tab-wardrobe" class="tab-content">
+            <div class="wardrobe-container">
+              <div class="avatar-showcase">
+                <div class="virtual-avatar">
+                  <div class="avatar-body">
+                    <div class="avatar-head"></div><div class="avatar-torso"></div>
+                    <div class="avatar-legs"><div class="avatar-leg"></div><div class="avatar-leg"></div></div>
+                    <div class="avatar-clothing">
+                      <div class="avatar-top" id="avatarTop" style="background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);"></div>
+                      <div class="avatar-bottom" id="avatarBottom" style="background: linear-gradient(135deg, #5c6bc0 0%, #3949ab 100%);"></div>
+                      <div class="avatar-shoes"><div class="avatar-shoe" id="avatarShoeLeft" style="background: linear-gradient(135deg, #ff8a65 0%, #ff5722 100%);"></div><div class="avatar-shoe" id="avatarShoeRight" style="background: linear-gradient(135deg, #ff8a65 0%, #ff5722 100%);"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="wardrobe-options">
+                  <div class="option-category" onclick="selectCategory(this, &#39;top&#39;)"><div class="option-icon">👕</div><div class="option-name">上装</div><div class="option-count">12 件</div></div>
+                  <div class="option-category" onclick="selectCategory(this, &#39;bottom&#39;)"><div class="option-icon">👖</div><div class="option-name">下装</div><div class="option-count">8 件</div></div>
+                  <div class="option-category" onclick="selectCategory(this, &#39;set&#39;)"><div class="option-icon">👗</div><div class="option-name">套装</div><div class="option-count">5 套</div></div>
+                  <div class="option-category" onclick="selectCategory(this, &#39;shoes&#39;)"><div class="option-icon">👟</div><div class="option-name">鞋袜</div><div class="option-count">10 双</div></div>
+                  <div class="option-category" onclick="selectCategory(this, &#39;accessory&#39;)"><div class="option-icon">💍</div><div class="option-name">饰品</div><div class="option-count">15 件</div></div>
+                  <div class="option-category active" onclick="selectCategory(this, &#39;makeup&#39;)"><div class="option-icon">💄</div><div class="option-name">妆容</div><div class="option-count">6 款</div></div>
+                </div>
+              </div>
+              <div class="clothing-panel">
+                <div class="panel-header"><div class="panel-title" id="panelTitle">💄 妆容</div><div class="panel-filters"><span class="filter-tag active" onclick="filterClothing(this, &#39;all&#39;)">全部</span><span class="filter-tag" onclick="filterClothing(this, &#39;style&#39;)">风格</span><span class="filter-tag" onclick="filterClothing(this, &#39;color&#39;)">颜色</span><span class="filter-tag" onclick="filterClothing(this, &#39;season&#39;)">季节</span></div></div>
+                <div class="clothing-grid" id="clothingGrid"><div class="clothing-card selected"><div class="clothing-preview">💄</div><div class="clothing-name">日常妆</div></div><div class="clothing-card"><div class="clothing-preview">💋</div><div class="clothing-name">约会妆</div></div><div class="clothing-card"><div class="clothing-preview">✨</div><div class="clothing-name">派对妆</div></div><div class="clothing-card"><div class="clothing-preview">🌸</div><div class="clothing-name">甜美妆</div></div><div class="clothing-card"><div class="clothing-preview">🕶️</div><div class="clothing-name">酷飒妆</div></div><div class="clothing-card"><div class="clothing-preview">🎨</div><div class="clothing-name">创意妆</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 页面三：搭搭桌面（社区） ========== -->
+        <div class="page" id="page-community">
+          <div style="padding: var(--space-lg); text-align: center; color: var(--text-muted); margin-top: 100px;">
+            <div style="font-size: 64px; margin-bottom: var(--space-md);">🌐</div>
+            <div style="font-size: 18px; font-weight: 600; margin-bottom: var(--space-sm);">搭搭桌面</div>
+            <div>社区页面开发中...</div>
+          </div>
+        </div>
+
+        <!-- ========== 页面四：会员码 ========== -->
+        <div class="page" id="page-member">
+          <div style="padding: var(--space-lg); text-align: center; color: var(--text-muted); margin-top: 100px;">
+            <div style="font-size: 64px; margin-bottom: var(--space-md);">💳</div>
+            <div style="font-size: 18px; font-weight: 600; margin-bottom: var(--space-sm);">会员码</div>
+            <div style="margin-bottom: var(--space-lg);">点击下方按钮查看会员详情</div>
+            <button class="generate-btn" onclick="switchPage(&#39;page-profile&#39;); openSubPage(&#39;sub-member-center&#39;)" style="max-width: 200px; margin: 0 auto;">查看会员中心</button>
+          </div>
+        </div>
+
+        <!-- ========== 页面五：我的福盒 ========== -->
+        <div class="page" id="page-profile">
+          <div class="profile-header">
+            <div class="profile-avatar" onclick="openSubPage(&#39;sub-profile-info&#39;)">👤</div>
+            <div class="profile-name">潮流探索者</div>
+            <div class="profile-mood">✨ 今天也是元气满满的一天～</div>
+            <div class="profile-stats">
+              <div class="stat-item"><div class="stat-value">24</div><div class="stat-label">搭案</div></div>
+              <div class="stat-item"><div class="stat-value">128</div><div class="stat-label">收藏</div></div>
+              <div class="stat-item"><div class="stat-value">56</div><div class="stat-label">足迹</div></div>
+            </div>
+          </div>
+          <div class="profile-content">
+            <div class="profile-section">🎨 创作与管理</div>
+            <div class="menu-section">
+              <div class="menu-item" onclick="openSubPage(&#39;sub-creator-center&#39;)"><div class="menu-icon">🎨</div><div class="menu-text">创作者中心</div><div class="menu-badge">新</div><div class="menu-arrow">›</div></div>
+              <div class="menu-item" onclick="openSubPage(&#39;sub-my-posts&#39;)"><div class="menu-icon">📝</div><div class="menu-text">我的帖子</div><div class="menu-arrow">›</div></div>
+              <div class="menu-item" onclick="openSubPage(&#39;sub-my-collections&#39;)"><div class="menu-icon">⭐</div><div class="menu-text">我的收藏</div><div class="menu-arrow">›</div></div>
+            </div>
+            <div class="profile-section">👤 个人设置</div>
+            <div class="menu-section">
+              <div class="menu-item" onclick="openSubPage(&#39;sub-profile-info&#39;)"><div class="menu-icon">👤</div><div class="menu-text">个人信息</div><div class="menu-arrow">›</div></div>
+              <div class="menu-item" onclick="openSubPage(&#39;sub-avatar&#39;)"><div class="menu-icon">🎭</div><div class="menu-text">虚拟形象</div><div class="menu-arrow">›</div></div>
+              <div class="menu-item"><div class="menu-icon">🎨</div><div class="menu-text">风格档案</div><div class="menu-arrow">›</div></div>
+            </div>
+            <div class="profile-section">💳 会员服务</div>
+            <div class="menu-section">
+              <div class="menu-item" onclick="openSubPage(&#39;sub-member-center&#39;)"><div class="menu-icon">💳</div><div class="menu-text">会员中心</div><div class="menu-badge">钻石</div><div class="menu-arrow">›</div></div>
+              <div class="menu-item"><div class="menu-icon">🎫</div><div class="menu-text">我的卡券</div><div class="menu-arrow">›</div></div>
+            </div>
+            <div class="profile-section">🛍️ 购物与足迹</div>
+            <div class="menu-section">
+              <div class="menu-item" onclick="openSubPage(&#39;sub-my-footprints&#39;)"><div class="menu-icon">🗺️</div><div class="menu-text">我的足迹</div><div class="menu-arrow">›</div></div>
+              <div class="menu-item"><div class="menu-icon">📦</div><div class="menu-text">我的订单</div><div class="menu-arrow">›</div></div>
+            </div>
+            <div class="profile-section">⚙️ 设置与帮助</div>
+            <div class="menu-section">
+              <div class="menu-item"><div class="menu-icon">🔔</div><div class="menu-text">消息通知</div><div class="menu-arrow">›</div></div>
+              <div class="menu-item" onclick="openSubPage(&#39;sub-settings&#39;)"><div class="menu-icon">⚙️</div><div class="menu-text">设置</div><div class="menu-arrow">›</div></div>
+              <div class="menu-item" onclick="openSubPage(&#39;sub-customer-service&#39;)"><div class="menu-icon">💬</div><div class="menu-text">客服帮助</div><div class="menu-arrow">›</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 底部导航栏 -->
+      <div class="taskbar">
+        <div class="taskbar-item active" data-page="page-home" onclick="switchPage(&#39;page-home&#39;)"><div class="taskbar-icon">🏠</div><span class="taskbar-label">首页</span></div>
+        <div class="taskbar-item" data-page="page-workspace" onclick="switchPage(&#39;page-workspace&#39;)"><div class="taskbar-icon">✨</div><span class="taskbar-label">搭案空间</span></div>
+        <div class="taskbar-item" data-page="page-community" onclick="switchPage(&#39;page-community&#39;)"><div class="taskbar-icon">🌐</div><span class="taskbar-label">搭搭桌面</span></div>
+        <div class="taskbar-item" data-page="page-member" onclick="switchPage(&#39;page-member&#39;)"><div class="taskbar-icon">💳</div><span class="taskbar-label">会员码</span></div>
+        <div class="taskbar-item" data-page="page-profile" onclick="switchPage(&#39;page-profile&#39;)"><div class="taskbar-icon">🎁</div><span class="taskbar-label">我的福盒</span></div>
+      </div>
+
+      <!-- ========== 二级页面 ========== -->
+      
+      <!-- 1. 个人信息页面 -->
+      <div class="sub-page" id="sub-profile-info">
+        <div class="back-btn" onclick="closeSubPage(&#39;sub-profile-info&#39;)">‹</div>
+        <div class="page-header"><div class="page-title">👤 个人信息</div></div>
+        <div class="sub-page-content">
+          <div class="profile-card">
+            <div class="profile-edit-avatar"><div class="edit-avatar-large">👤</div><div class="edit-avatar-info"><div class="edit-avatar-name">潮流探索者</div><div class="edit-avatar-edit">点击更换头像 ›</div></div></div>
+            <div class="form-group"><label class="form-label">昵称</label><input type="text" class="form-input" value="潮流探索者"></div>
+            <div class="form-group"><label class="form-label">生日</label><input type="date" class="form-input" value="2000-05-13"></div>
+            <div class="form-group"><label class="form-label">地区</label><input type="text" class="form-input" value="广东 广州"></div>
+            <div class="form-group"><label class="form-label">穿搭风格标签</label><div class="tag-group"><span class="tag-chip selected">Y2K</span><span class="tag-chip selected">千禧辣妹</span><span class="tag-chip">Clean Fit</span><span class="tag-chip">街头风</span><span class="tag-chip selected">复古</span><span class="tag-chip">甜美</span></div></div>
+            <div class="form-group"><label class="form-label">MBTI</label><input type="text" class="form-input" value="ENFP"></div>
+            <div class="form-group"><label class="form-label">个性签名</label><input type="text" class="form-input" value="✨ 今天也是元气满满的一天～"></div>
+          </div>
+          <div class="level-card"><div class="level-header"><span class="level-name">我的等级</span><span class="level-value">Lv.5</span></div><div class="level-bar"><div class="level-progress"></div></div><div class="level-info">再成长 350 经验值即可升级</div></div>
+          <div class="level-card" style="background: linear-gradient(180deg, var(--millennium-pink) 0%, var(--millennium-purple) 100%);"><div class="level-header"><span class="level-name">我的福气值</span><span class="level-value">2,888</span></div><div class="level-bar"><div class="level-progress" style="width: 80%;"></div></div><div class="level-info">福气值可用于兑换限定周边</div></div>
+          <div class="profile-card"><div style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: var(--space-md);">🏅 我的勋章</div><div class="badge-grid"><div class="badge-item earned"><div class="badge-icon">🎨</div><div class="badge-name">穿搭达人</div></div><div class="badge-item earned"><div class="badge-icon">⭐</div><div class="badge-name">人气博主</div></div><div class="badge-item earned"><div class="badge-icon">🛍️</div><div class="badge-name">购物达人</div></div><div class="badge-item"><div class="badge-icon">🔒</div><div class="badge-name">签到王者</div></div><div class="badge-item earned"><div class="badge-icon">💎</div><div class="badge-name">钻石会员</div></div><div class="badge-item"><div class="badge-icon">🎯</div><div class="badge-name">任务达人</div></div><div class="badge-item"><div class="badge-icon">🌟</div><div class="badge-name">潮流先锋</div></div><div class="badge-item"><div class="badge-icon">🔒</div><div class="badge-name">隐藏成就</div></div></div></div>
+        </div>
+      </div>
+
+      <!-- 2. 虚拟形象页面 -->
+      <div class="sub-page" id="sub-avatar">
+        <div class="back-btn" onclick="closeSubPage(&#39;sub-avatar&#39;)">‹</div>
+        <div class="page-header"><div class="page-title">🎭 虚拟形象</div></div>
+        <div class="sub-page-content">
+          <div class="avatar-stage">
+            <div class="avatar-display">
+              <div class="avatar-figure"><div class="avatar-figure-head"></div><div class="avatar-figure-body"></div><div class="avatar-figure-legs"><div class="avatar-figure-leg"></div><div class="avatar-figure-leg"></div></div><div class="avatar-clothes-top"></div><div class="avatar-clothes-bottom"></div><div class="avatar-clothes-shoes"><div class="avatar-shoe"></div><div class="avatar-shoe"></div></div></div>
+            </div>
+            <div class="avatar-actions"><button class="avatar-action-btn">📸 今日 OOTD</button><button class="avatar-action-btn">✨ AI 推荐</button><button class="avatar-action-btn">💾 保存搭配</button></div>
+          </div>
+          <div class="wardrobe-tabs"><div class="wardrobe-tab active">👕 上装</div><div class="wardrobe-tab">👖 下装</div><div class="wardrobe-tab">👗 套装</div><div class="wardrobe-tab">👟 鞋袜</div><div class="wardrobe-tab">💍 饰品</div><div class="wardrobe-tab">💄 妆容</div></div>
+          <div class="wardrobe-grid"><div class="wardrobe-card selected"><div class="wardrobe-preview">👕</div><div class="wardrobe-name">短款 T 恤</div></div><div class="wardrobe-card"><div class="wardrobe-preview">👚</div><div class="wardrobe-name">吊带背心</div></div><div class="wardrobe-card"><div class="wardrobe-preview">🧥</div><div class="wardrobe-name">卫衣</div></div><div class="wardrobe-card"><div class="wardrobe-preview">👔</div><div class="wardrobe-name">衬衫</div></div><div class="wardrobe-card"><div class="wardrobe-preview">🧶</div><div class="wardrobe-name">针织衫</div></div><div class="wardrobe-card"><div class="wardrobe-preview">👕</div><div class="wardrobe-name">长袖 T 恤</div></div></div>
+        </div>
+      </div>
+
+      <!-- 3. 我的帖子页面 -->
+      <div class="sub-page" id="sub-my-posts">
+        <div class="back-btn" onclick="closeSubPage(&#39;sub-my-posts&#39;)">‹</div>
+        <div class="page-header"><div class="page-title">📝 我的帖子</div></div>
+        <div class="sub-page-content">
+          <div class="creator-stats"><div class="creator-stat-card"><div class="creator-stat-value">24</div><div class="creator-stat-label">已发布</div></div><div class="creator-stat-card"><div class="creator-stat-value">3</div><div class="creator-stat-label">草稿箱</div></div><div class="creator-stat-card"><div class="creator-stat-value">1.2w</div><div class="creator-stat-label">总浏览</div></div></div>
+          <div class="post-tabs"><div class="post-tab active">全部</div><div class="post-tab">已发布</div><div class="post-tab">草稿</div><div class="post-tab">收藏夹</div></div>
+          <div class="post-list-item"><div class="post-list-header"><div class="post-list-thumb">👗</div><div class="post-list-info"><div class="post-list-title">Y2K 千禧辣妹穿搭分享！</div><div class="post-list-meta">2026-05-10 · 穿搭</div><div class="post-list-stats"><span class="post-stat">❤️ 256</span><span class="post-stat">💬 48</span><span class="post-stat">👁️ 1,234</span></div></div></div></div>
+          <div class="post-list-item"><div class="post-list-header"><div class="post-list-thumb">🛍️</div><div class="post-list-info"><div class="post-list-title">三福新品开箱！这个配色太绝了</div><div class="post-list-meta">2026-05-08 · 好物</div><div class="post-list-stats"><span class="post-stat">❤️ 189</span><span class="post-stat">💬 32</span><span class="post-stat">👁️ 892</span></div></div></div></div>
+        </div>
+      </div>
+
+      <!-- 4. 我的收藏页面 -->
+      <div class="sub-page" id="sub-my-collections">
+        <div class="back-btn" onclick="closeSubPage(&#39;sub-my-collections&#39;)">‹</div>
+        <div class="page-header"><div class="page-title">⭐ 我的收藏</div></div>
+        <div class="sub-page-content">
+          <div class="collection-mood-tags"><span class="mood-tag">💖 心动</span><span class="mood-tag">🔥 必买</span><span class="mood-tag">💡 灵感</span><span class="mood-tag">🎯 待尝试</span><span class="mood-tag">💭 种草</span></div>
+          <div class="collection-tabs"><div class="collection-tab active">全部</div><div class="collection-tab">穿搭</div><div class="collection-tab">好物</div><div class="collection-tab">灵感</div><div class="collection-tab">店铺</div></div>
+          <div class="collection-grid"><div class="collection-card"><div class="collection-image">👗</div><div class="collection-info"><div class="collection-name">夏日 Y2K 穿搭灵感</div><div class="collection-date">2026-05-12</div></div></div><div class="collection-card"><div class="collection-image">👜</div><div class="collection-info"><div class="collection-name">三福新品包包</div><div class="collection-date">2026-05-11</div></div></div><div class="collection-card"><div class="collection-image">👟</div><div class="collection-info"><div class="collection-name">厚底玛丽珍鞋</div><div class="collection-date">2026-05-10</div></div></div><div class="collection-card"><div class="collection-image">💄</div><div class="collection-info"><div class="collection-name">彩妆系列</div><div class="collection-date">2026-05-09</div></div></div></div>
+        </div>
+      </div>
+
+      <!-- 5. 我的足迹页面 -->
+      <div class="sub-page" id="sub-my-footprints">
+        <div class="back-btn" onclick="closeSubPage(&#39;sub-my-footprints&#39;)">‹</div>
+        <div class="page-header"><div class="page-title">🗺️ 我的足迹</div></div>
+        <div class="sub-page-content">
+          <div class="footprints-header"><div class="footprints-stats"><div class="footprints-stat"><div class="footprints-stat-value">56</div><div class="footprints-stat-label">浏览记录</div></div><div class="footprints-stat"><div class="footprints-stat-value">12</div><div class="footprints-stat-label">到店打卡</div></div><div class="footprints-stat"><div class="footprints-stat-value">8</div><div class="footprints-stat-label">城市足迹</div></div></div></div>
+          <div class="timeline"><div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">2026-05-12</div><div class="timeline-content"><div class="timeline-title">📍 三福·广州天河城店</div><div class="timeline-desc">到店打卡 · 试穿 Y2K 系列新品</div></div></div><div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">2026-05-10</div><div class="timeline-content"><div class="timeline-title">👗 浏览了「千禧辣妹短上衣」</div><div class="timeline-desc">商品页面 · 收藏</div></div></div><div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">2026-05-08</div><div class="timeline-content"><div class="timeline-title">📸 发布了穿搭帖子</div><div class="timeline-desc">Y2K 千禧辣妹穿搭分享！</div></div></div></div>
+        </div>
+      </div>
+
+      <!-- 6. 会员中心页面 -->
+      <div class="sub-page" id="sub-member-center">
+        <div class="back-btn" onclick="closeSubPage(&#39;sub-member-center&#39;)">‹</div>
+        <div class="page-header"><div class="page-title">💳 会员中心</div></div>
+        <div class="sub-page-content">
+          <div class="member-vip-card"><div class="member-vip-header"><span class="member-vip-level">钻石会员</span><span class="member-vip-badge">Lv.5</span></div><div class="member-vip-points"><div class="points-number">2,888</div><div class="points-label">我的积分</div></div><div class="member-vip-progress"><div class="progress-bar"><div class="progress-fill"></div></div><div class="progress-text">再成长 1,112 积分即可升级至黑钻会员</div></div></div>
+          <div class="daily-checkin"><div class="checkin-info"><div class="checkin-title">📅 每日签到</div><div class="checkin-desc">连续签到 7 天，领取限定徽章</div></div><button class="checkin-btn" onclick="this.textContent=&#39;✅ 已签到&#39;;this.style.background=&#39;var(--bg-secondary)&#39;">立即签到</button></div>
+          <div class="benefits-grid"><div class="benefit-card"><div class="benefit-icon">🎂</div><div class="benefit-name">生日双倍积分</div></div><div class="benefit-card"><div class="benefit-icon">🛍️</div><div class="benefit-name">新品 9 折</div></div><div class="benefit-card"><div class="benefit-icon">☕</div><div class="benefit-name">免费饮品券</div></div><div class="benefit-card"><div class="benefit-icon">🎫</div><div class="benefit-name">活动优先</div></div></div>
+        </div>
+      </div>
+
+      <!-- 7. 设置页面 -->
+      <div class="sub-page" id="sub-settings">
+        <div class="back-btn" onclick="closeSubPage(&#39;sub-settings&#39;)">‹</div>
+        <div class="page-header"><div class="page-title">⚙️ 设置</div></div>
+        <div class="sub-page-content">
+          <div class="settings-section"><div class="settings-title">账号与安全</div><div class="toggle-item"><div class="toggle-info"><div class="toggle-label">账号安全</div><div class="toggle-desc">密码、手机号、第三方绑定</div></div><div class="menu-arrow">›</div></div><div class="toggle-item"><div class="toggle-info"><div class="toggle-label">隐私设置</div><div class="toggle-desc">谁可以看我的内容和动态</div></div><div class="menu-arrow">›</div></div></div>
+          <div class="settings-section"><div class="settings-title">通知设置</div><div class="toggle-item"><div class="toggle-info"><div class="toggle-label">推送通知</div><div class="toggle-desc">接收重要通知和更新</div></div><div class="toggle-switch on" onclick="this.classList.toggle(&#39;on&#39;)"></div></div><div class="toggle-item"><div class="toggle-info"><div class="toggle-label">点赞和评论</div><div class="toggle-desc">有人互动时通知</div></div><div class="toggle-switch on" onclick="this.classList.toggle(&#39;on&#39;)"></div></div></div>
+          <div class="settings-section"><div class="settings-title">个性化</div><div class="toggle-item"><div class="toggle-info"><div class="toggle-label">AI 偏好</div><div class="toggle-desc">AI 穿搭推荐风格偏好</div></div><div class="menu-arrow">›</div></div><div class="toggle-item"><div class="toggle-info"><div class="toggle-label">主题</div><div class="toggle-desc">浅色/深色模式</div></div><div class="menu-arrow">›</div></div></div>
+        </div>
+      </div>
+
+      <!-- 8. 客服帮助页面 -->
+      <div class="sub-page" id="sub-customer-service">
+        <div class="back-btn" onclick="closeSubPage(&#39;sub-customer-service&#39;)">‹</div>
+        <div class="page-header"><div class="page-title">💬 客服帮助</div></div>
+        <div class="sub-page-content">
+          <div class="chat-container"><div class="chat-messages"><div class="chat-message ai"><div class="chat-avatar">🤖</div><div class="chat-bubble">你好呀！我是三福 AI 客服小福～ 有什么可以帮你的吗？(◕‿◕)</div></div><div class="chat-message user"><div class="chat-avatar">👤</div><div class="chat-bubble">我想了解一下退换货政策</div></div><div class="chat-message ai"><div class="chat-avatar">🤖</div><div class="chat-bubble">好的！三福支持 7 天无理由退换货哦～ 商品需保持吊牌完整、未洗涤未穿着。你可以在「我的订单」中申请退换货，我会全程协助你！(◍•ᴗ•)</div></div></div><div class="chat-input-area"><input type="text" class="chat-input" placeholder="输入你的问题..." onkeypress="if(event.key===&#39;Enter&#39;)alert(&#39;发送：&#39;+this.value)"><button class="chat-send" onclick="alert(&#39;发送消息~&#39;)">发送</button></div></div>
+          <div class="help-grid"><div class="help-card"><div class="help-icon">📦</div><div class="help-name">订单问题</div></div><div class="help-card"><div class="help-icon">🔄</div><div class="help-name">退换货</div></div><div class="help-card"><div class="help-icon">👗</div><div class="help-name">穿搭建议</div></div><div class="help-card"><div class="help-icon">🛡️</div><div class="help-name">举报投诉</div></div></div>
+        </div>
+      </div>
+
+      <!-- 9. 创作者中心页面 -->
+      <div class="sub-page" id="sub-creator-center">
+        <div class="back-btn" onclick="closeSubPage(&#39;sub-creator-center&#39;)">‹</div>
+        <div class="page-header"><div class="page-title">🎨 创作者中心</div></div>
+        <div class="sub-page-content">
+          <div class="creator-overview"><div class="creator-header"><div class="creator-avatar">👤</div><div class="creator-info"><div class="creator-name">潮流探索者</div><div class="creator-level">Lv.5 · 穿搭达人</div></div></div><div class="creator-stats"><div class="creator-stat-card"><div class="creator-stat-value">24</div><div class="creator-stat-label">帖子</div></div><div class="creator-stat-card"><div class="creator-stat-value">3,456</div><div class="creator-stat-label">粉丝</div></div><div class="creator-stat-card"><div class="creator-stat-value">12.8w</div><div class="creator-stat-label">获赞</div></div></div></div>
+          <div class="data-grid"><div class="data-card"><div class="data-value">1.2w</div><div class="data-label">总浏览</div></div><div class="data-card"><div class="data-value">856</div><div class="data-label">总收藏</div></div><div class="data-card"><div class="data-value">234</div><div class="data-label">总评论</div></div><div class="data-card"><div class="data-value">24</div><div class="data-label">总分享</div></div></div>
+          <div class="trend-chart"><div class="chart-title">📈 近 7 日数据趋势</div><div class="chart-placeholder">📊 图表区域</div></div>
+          <div class="tool-grid"><div class="tool-card"><div class="tool-icon">✨</div><div class="tool-name">AI 选题助手</div><div class="tool-desc">智能推荐热门话题</div></div><div class="tool-card"><div class="tool-icon">🔥</div><div class="tool-name">今日热点</div><div class="tool-desc">追踪潮流趋势</div></div><div class="tool-card"><div class="tool-icon">📸</div><div class="tool-name">帖子管理</div><div class="tool-desc">编辑/删除/置顶</div></div><div class="tool-card"><div class="tool-icon">💰</div><div class="tool-name">商单中心</div><div class="tool-desc">品牌合作机会</div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function updateTime() { const now = new Date(); document.getElementById('currentTime').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'); }
+    updateTime(); setInterval(updateTime, 1000);
+    function switchPage(pageId) { document.querySelectorAll('.taskbar-item').forEach(i => i.classList.remove('active')); document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.querySelector(`.taskbar-item[data-page='${pageId}']`).classList.add('active'); document.getElementById(pageId).classList.add('active'); if (pageId === 'page-workspace') updateAvatarBody(); }
+    function switchTab(tabName) { document.querySelectorAll('.window-tab').forEach(t => t.classList.remove('active')); event.target.classList.add('active'); document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active')); document.getElementById('tab-' + tabName).classList.add('active'); if (tabName === 'wardrobe') { renderClothingGrid('makeup'); updateAvatarBody(); } }
+    function openSubPage(subPageId) { document.querySelectorAll('.sub-page').forEach(p => p.classList.remove('active')); document.getElementById(subPageId).classList.add('active'); }
+    function closeSubPage(subPageId) { document.getElementById(subPageId).classList.remove('active'); }
+    function toggleFilter(element) { const siblings = element.parentElement.querySelectorAll('.filter-chip'); siblings.forEach(el => el.classList.remove('selected')); element.classList.add('selected'); }
+    const outfitData = { tops: [{ name: '粉色短款 T 恤', color: 'linear-gradient(135deg, #ff6b9d 0%, #c44569 100%)' }, { name: '蓝色吊带背心', color: 'linear-gradient(135deg, #5ce1e6 0%, #245edb 100%)' }, { name: '紫色卫衣', color: 'linear-gradient(135deg, #d4a5d4 0%, #9b8fc4 100%)' }, { name: '白色衬衫', color: 'linear-gradient(135deg, #ffffff 0%, #e8eef3 100%)' }, { name: '绿色针织衫', color: 'linear-gradient(135deg, #b8f55c 0%, #9acd32 100%)' }], bottoms: [{ name: '牛仔短裙', color: 'linear-gradient(135deg, #5c6bc0 0%, #3949ab 100%)' }, { name: '工装裤', color: 'linear-gradient(135deg, #8b6f47 0%, #6b5437 100%)' }, { name: '百褶裙', color: 'linear-gradient(135deg, #d4a5d4 0%, #b895bc 100%)' }, { name: '运动裤', color: 'linear-gradient(135deg, #4a5568 0%, #2d3748 100%)' }, { name: '阔腿裤', color: 'linear-gradient(135deg, #c0c5ce 0%, #9aa3ad 100%)' }], shoes: [{ name: '板鞋', color: 'linear-gradient(135deg, #ff8a65 0%, #ff5722 100%)' }, { name: '厚底鞋', color: 'linear-gradient(135deg, #245edb 0%, #1a42a0 100%)' }, { name: '玛丽珍', color: 'linear-gradient(135deg, #c44569 0%, #a3385a 100%)' }, { name: '老爹鞋', color: 'linear-gradient(135deg, #e8eef3 0%, #c0c8d0 100%)' }, { name: '长靴', color: 'linear-gradient(135deg, #4a3728 0%, #2d2218 100%)' }], styles: [{ name: '千禧辣妹风', tags: ['#千禧辣妹', '#甜酷', '#Y2K', '#狗系'] }, { name: 'Clean Fit 通勤', tags: ['#CleanFit', '#通勤', '#简约', '#气质'] }, { name: '街头潮酷风', tags: ['#街头', '#潮酷', '#中性', '#帅气'] }, { name: '甜美约会风', tags: ['#约会', '#甜美', '#温柔', '#少女'] }, { name: '美式复古风', tags: ['#美式', '#复古', '#休闲', '#随性'] }] };
+    let currentOutfitIndex = 0;
+    function generateOutfit() { const top = outfitData.tops[Math.floor(Math.random() * outfitData.tops.length)]; const bottom = outfitData.bottoms[Math.floor(Math.random() * outfitData.bottoms.length)]; const shoe = outfitData.shoes[Math.floor(Math.random() * outfitData.shoes.length)]; const style = outfitData.styles[Math.floor(Math.random() * outfitData.styles.length)]; document.getElementById('mannequinTop').style.background = top.color; document.getElementById('mannequinBottom').style.background = bottom.color; document.getElementById('mannequinShoeLeft').style.background = shoe.color; document.getElementById('mannequinShoeRight').style.background = shoe.color; document.getElementById('outfitName').textContent = style.name; document.getElementById('outfitTags').innerHTML = style.tags.map(t => '<span class="outfit-tag">' + t + '</span>').join(''); const container = document.querySelector('.clothing-container'); container.style.opacity = '0'; container.style.transform = 'translateX(-50%) scale(0.95)'; setTimeout(() => { container.style.transition = 'all 0.4s var(--ease-retro)'; container.style.opacity = '1'; container.style.transform = 'translateX(-50%) scale(1)'; }, 50); }
+    function slideOutfit(direction) { currentOutfitIndex += direction; if (currentOutfitIndex < 0) currentOutfitIndex = outfitData.styles.length - 1; if (currentOutfitIndex >= outfitData.styles.length) currentOutfitIndex = 0; const style = outfitData.styles[currentOutfitIndex]; const top = outfitData.tops[currentOutfitIndex % outfitData.tops.length]; const bottom = outfitData.bottoms[currentOutfitIndex % outfitData.bottoms.length]; const shoe = outfitData.shoes[currentOutfitIndex % outfitData.shoes.length]; document.getElementById('mannequinTop').style.background = top.color; document.getElementById('mannequinBottom').style.background = bottom.color; document.getElementById('mannequinShoeLeft').style.background = shoe.color; document.getElementById('mannequinShoeRight').style.background = shoe.color; document.getElementById('outfitName').textContent = style.name; document.getElementById('outfitTags').innerHTML = style.tags.map(t => '<span class="outfit-tag">' + t + '</span>').join(''); }
+    function updateAvatarBody() { const legHeight = 80 + (165 - 150) * 1.5; document.documentElement.style.setProperty('--leg-height', legHeight + 'px'); const torsoWidth = 50 + (48 - 40) * 0.5; document.documentElement.style.setProperty('--torso-width', torsoWidth + 'px'); }
+    let currentCategory = 'makeup';
+    const clothingData = { top: [{ icon: '👕', name: '短款 T 恤' }, { icon: '👚', name: '吊带背心' }, { icon: '🧥', name: '卫衣' }, { icon: '👔', name: '衬衫' }, { icon: '🧶', name: '针织衫' }, { icon: '👕', name: '长袖 T 恤' }], bottom: [{ icon: '👖', name: '牛仔裤' }, { icon: '🩳', name: '短裙' }, { icon: '👗', name: '百褶裙' }, { icon: '👖', name: '工装裤' }, { icon: '🩳', name: '运动裤' }, { icon: '👖', name: '阔腿裤' }], set: [{ icon: '👗', name: 'Y2K 套装' }, { icon: '👔', name: '通勤套装' }, { icon: '👗', name: '约会穿搭' }, { icon: '🧥', name: '休闲搭配' }, { icon: '👗', name: '派对礼服' }], shoes: [{ icon: '👟', name: '板鞋' }, { icon: '👠', name: '厚底鞋' }, { icon: '👞', name: '玛丽珍' }, { icon: '👟', name: '老爹鞋' }, { icon: '👢', name: '长靴' }, { icon: '🩴', name: '凉鞋' }], accessory: [{ icon: '👜', name: '包包' }, { icon: '👒', name: '帽子' }, { icon: '🕶️', name: '墨镜' }, { icon: '💍', name: '戒指' }, { icon: '📿', name: '项链' }, { icon: '⌚', name: '手表' }], makeup: [{ icon: '💄', name: '日常妆' }, { icon: '💋', name: '约会妆' }, { icon: '✨', name: '派对妆' }, { icon: '🌸', name: '甜美妆' }, { icon: '🕶️', name: '酷飒妆' }, { icon: '🎨', name: '创意妆' }] };
+    function selectCategory(element, category) { document.querySelectorAll('.option-category').forEach(i => i.classList.remove('active')); element.classList.add('active'); currentCategory = category; const titles = { top: ['👕', '上装'], bottom: ['👖', '下装'], set: ['👗', '套装'], shoes: ['👟', '鞋袜'], accessory: ['💍', '饰品'], makeup: ['💄', '妆容'] }; document.getElementById('panelTitle').textContent = titles[category][0] + ' ' + titles[category][1]; renderClothingGrid(category); }
+    function renderClothingGrid(category) { const grid = document.getElementById('clothingGrid'); grid.innerHTML = ''; const items = clothingData[category] || clothingData.top; items.forEach((item, index) => { const div = document.createElement('div'); div.className = 'clothing-card'; if (index === 0) div.classList.add('selected'); div.innerHTML = '<div class="clothing-preview">' + item.icon + '</div><div class="clothing-name">' + item.name + '</div>'; div.onclick = () => { document.querySelectorAll('.clothing-card').forEach(c => c.classList.remove('selected')); div.classList.add('selected'); selectClothing(category, item); }; grid.appendChild(div); }); }
+    function selectClothing(category, item) { const colors = { top: ['linear-gradient(135deg, #ff6b9d 0%, #c44569 100%)', 'linear-gradient(135deg, #5ce1e6 0%, #245edb 100%)', 'linear-gradient(135deg, #d4a5d4 0%, #9b8fc4 100%)'], bottom: ['linear-gradient(135deg, #5c6bc0 0%, #3949ab 100%)', 'linear-gradient(135deg, #8b6f47 0%, #6b5437 100%)', 'linear-gradient(135deg, #d4a5d4 0%, #b895bc 100%)'], shoes: ['linear-gradient(135deg, #ff8a65 0%, #ff5722 100%)', 'linear-gradient(135deg, #245edb 0%, #1a42a0 100%)', 'linear-gradient(135deg, #c44569 0%, #a3385a 100%)'] }; const colorList = colors[category] || colors.top; const randomColor = colorList[Math.floor(Math.random() * colorList.length)]; if (category === 'top') { document.getElementById('avatarTop').style.background = randomColor; } else if (category === 'bottom') { document.getElementById('avatarBottom').style.background = randomColor; } else if (category === 'shoes') { document.getElementById('avatarShoeLeft').style.background = randomColor; document.getElementById('avatarShoeRight').style.background = randomColor; } alert('✅ 已选择' + item.name); }
+    function filterClothing(element, filterType) { document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active')); element.classList.add('active'); renderClothingGrid(currentCategory); }
+    let currentBanner = 0;
+    function goToBanner(index) { currentBanner = index; document.getElementById('bannerTrack').style.transform = 'translateX(-' + (currentBanner * 100) + '%)'; document.querySelectorAll('.banner-indicator').forEach((indicator, i) => { indicator.classList.toggle('active', i === currentBanner); }); }
+    setInterval(() => { currentBanner = (currentBanner + 1) % 3; goToBanner(currentBanner); }, 4000);
+    window.onload = function() { renderClothingGrid('makeup'); updateAvatarBody(); };
+  </script>
+
+</body></html>
